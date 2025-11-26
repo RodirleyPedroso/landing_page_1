@@ -1,0 +1,157 @@
+// ==============================
+// VARIÁVEIS
+// ==============================
+$bg-color: #0a0a0a;
+$text-color: #fff;
+$accent: #e62429;
+
+// ==============================
+// GLOBAL
+// ==============================
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: $bg-color;
+    color: $text-color;
+    overflow-x: hidden;
+}
+
+img {
+    width: 100%;          // ocupa todo o espaço do container
+    aspect-ratio: 3 / 4;  // mantém proporção uniforme (altura maior que largura)
+    object-fit: cover;    // mantém a proporção sem distorcer
+    display: block;
+    border-radius: 12px;  // cantos arredondados padrão
+}
+
+// ==============================
+// HERO (BANNER INICIAL)
+// ==============================
+.hero {
+    position: relative;
+    height: 100vh;
+    background: url("../images/avengers-bg.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    .content {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        animation: fadeInUp 1.2s ease;
+
+        h1 {
+            font-size: 4rem;
+            letter-spacing: 3px;
+            color: $accent;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: $accent;
+            color: #fff;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: background 0.3s;
+
+            &:hover {
+                background: darken($accent, 10%);
+            }
+        }
+    }
+}
+
+// ==============================
+// SESSÕES (ABOUT & HEROES)
+// ==============================
+.about,
+.heroes {
+    text-align: center;
+    padding: 80px 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+// ==============================
+// GRID DE HERÓIS
+// ==============================
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.hero-card {
+    background: #111;
+    border-radius: 14px;
+    padding: 18px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(40px);
+
+    img {
+        width: 100%;
+        aspect-ratio: 3 / 4;     
+        object-fit: cover;       
+        border-radius: 12px;
+        display: block;
+    }
+
+    &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(230, 36, 41, 0.3);
+    }
+
+    h3 {
+        margin-top: 12px;
+        font-size: 1.3rem;
+        color: $accent;
+    }
+}
+
+// ==============================
+// FOOTER
+// ==============================
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    font-size: 0.9rem;
+}
+
+// ==============================
+// ANIMAÇÕES
+// ==============================
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
