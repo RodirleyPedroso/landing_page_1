@@ -18,7 +18,7 @@ body {
 
 img {
     width: 100%;          // ocupa todo o espaço do container
-    aspect-ratio: 3 / 4;  // mantém proporção uniforme (altura maior que largura)
+    aspect-ratio: 1 / 1;  // todas as imagens 800x800
     object-fit: cover;    // mantém a proporção sem distorcer
     display: block;
     border-radius: 12px;  // cantos arredondados padrão
@@ -105,7 +105,7 @@ img {
 
     img {
         width: 100%;
-        aspect-ratio: 3 / 4;     
+        aspect-ratio: 1 / 1;  // ajustado para 800x800
         object-fit: cover;       
         border-radius: 12px;
         display: block;

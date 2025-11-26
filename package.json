@@ -4,28 +4,31 @@
   "description": "Landing Page dos Vingadores",
   "main": "index.js",
   "scripts": {
-    "build": "gulp"
+    "build": "gulp build",
+    "start": "gulp"
   },
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": "18.x"
+  },
   "devDependencies": {
     "browser-sync": "^2.29.3",
     "glob": "^13.0.0",
     "gulp": "^4.0.2",
     "gulp-clean-css": "^4.3.0",
-    "gulp-image": "^6.3.1",
     "gulp-imagemin": "^7.1.0",
     "gulp-rename": "^2.1.0",
     "gulp-sass": "^5.1.0",
-    "imagemin-pngquant": "^10.0.0",
-    "imagemin-webp": "^7.0.0",
-    "rimraf": "^6.1.2",
+    "gulp-terser": "^2.1.0",
+    "gulp-webp": "^5.1.0",
     "sass": "^1.94.2",
-    "svgo": "^4.0.0",
-    "uuid": "^13.0.0"
+    "svgo": "^4.0.0"
   },
   "dependencies": {
-    "gulp-terser": "^2.1.0",
-    "imagemin-mozjpeg": "^10.0.0"
+    "imagemin-gifsicle": "^7.0.0",
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-optipng": "^8.0.0",
+    "imagemin-webp": "^7.0.0"
   }
 }

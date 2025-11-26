@@ -8,8 +8,8 @@ const terser = require("gulp-terser");
 const cleanCSS = require("gulp-clean-css");
 const imagemin = require("gulp-imagemin");
 const browserSync = require("browser-sync").create();
-const rimraf = require("rimraf");
 const rename = require("gulp-rename");
+const { rm } = require("fs/promises"); // Node 18+ nativo
 
 const sass = gulpSass(dartSass);
 
@@ -20,15 +20,14 @@ const paths = {
     styles: { src: "src/scss/**/*.scss", dest: "dist/css/" },
     scripts: { src: "src/js/**/*.js", dest: "dist/js/" },
     images: { src: "src/images/**/*.{png,jpg,jpeg,svg,gif}", dest: "dist/images/" },
-    webp: { src: "src/images/**/*.{png,jpg,jpeg}", dest: "dist/images/webp/" },
     html: { src: "src/**/*.html", dest: "dist/" },
 };
 
 // ==============================
 // LIMPAR DIST
 // ==============================
-function clean(cb) {
-    rimraf("dist", cb);
+async function clean() {
+    await rm("dist", { recursive: true, force: true });
 }
 
 // ==============================
@@ -60,34 +59,23 @@ function scripts() {
 // COPIAR HTML
 // ==============================
 function html() {
-    return gulp.src(paths.html.src).pipe(gulp.dest(paths.html.dest)).pipe(browserSync.stream());
+    return gulp.src(paths.html.src)
+        .pipe(gulp.dest(paths.html.dest))
+        .pipe(browserSync.stream());
 }
 
 // ==============================
 // OTIMIZAR IMAGENS
 // ==============================
 function images() {
-    return gulp
-        .src(paths.images.src)
-        .pipe(
-            imagemin([
-                imagemin.mozjpeg({ quality: 75 }),
-                imagemin.optipng({ optimizationLevel: 5 }),
-                imagemin.svgo(),
-                imagemin.gifsicle({ optimizationLevel: 3 }),
-            ])
-        )
+    return gulp.src(paths.images.src)
+        .pipe(imagemin([
+            imagemin.mozjpeg({ quality: 75 }),
+            imagemin.optipng({ optimizationLevel: 5 }),
+            imagemin.svgo(),
+            imagemin.gifsicle({ optimizationLevel: 3 }),
+        ]))
         .pipe(gulp.dest(paths.images.dest));
-}
-
-// ==============================
-// GERAR WEBP
-// ==============================
-function webpImages() {
-    return gulp
-        .src(paths.webp.src)
-        .pipe(imagemin([imagemin.webp({ quality: 75 })]))
-        .pipe(gulp.dest(paths.webp.dest));
 }
 
 // ==============================
@@ -113,7 +101,7 @@ function watchFiles() {
     gulp.watch(paths.styles.src, gulp.series(styles, reload));
     gulp.watch(paths.scripts.src, gulp.series(scripts, reload));
     gulp.watch(paths.html.src, gulp.series(html, reload));
-    gulp.watch(paths.images.src, gulp.series(images, webpImages, reload));
+    gulp.watch(paths.images.src, gulp.series(images, reload));
 }
 
 // ==============================
@@ -124,20 +112,19 @@ exports.styles = styles;
 exports.scripts = scripts;
 exports.html = html;
 exports.images = images;
-exports.webp = webpImages;
 exports.watch = watchFiles;
 exports.serve = serve;
 
-// Build para produção (sem servidor)
+// Build produção (sem servidor)
 exports.build = gulp.series(
     clean,
-    gulp.parallel(styles, scripts, html, images, webpImages)
+    gulp.parallel(styles, scripts, html, images)
 );
 
-// Default (desenvolvimento com live reload)
+// Default desenvolvimento
 exports.default = gulp.series(
     clean,
-    gulp.parallel(styles, scripts, html, images, webpImages),
+    gulp.parallel(styles, scripts, html, images),
     serve,
     watchFiles
 );
